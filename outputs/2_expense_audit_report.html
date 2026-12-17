@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Expense Auto-Fill Audit Report</title>
+<style>
+  body { font-family: "Segoe UI", sans-serif; background: #070A12; color: #F8FAFC; padding: 36px; }
+  .wrap { max-width: 900px; margin: 0 auto; background: #0E1422; border: 1px solid #1E293B; border-radius: 18px; padding: 28px; }
+  h1 { font-size: 24px; margin-bottom: 8px; }
+  .meta { color: #94A3B8; font-size: 14px; margin-bottom: 22px; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 24px; }
+  .stat { background: #131B2E; padding: 16px; border-radius: 12px; border: 1px solid #26324D; }
+  .stat-num { font-size: 22px; font-weight: 800; color: #F97316; }
+  .stat-lbl { font-size: 13px; color: #94A3B8; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { padding: 12px; border-bottom: 1px solid #1E293B; text-align: left; }
+  th { color: #38BDF8; font-size: 13px; text-transform: uppercase; }
+  .pill { display: inline-block; padding: 3px 9px; border-radius: 6px; background: rgba(16,185,129,0.16); color: #6EE7B7; font-weight: 700; font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Messy Expense Sheet Auto-Fill Audit</h1>
+  <div class="meta">5 CSV rows normalized and submitted via DeskDive MCP</div>
+  <div class="stats">
+    <div class="stat"><div class="stat-num">5 / 5</div><div class="stat-lbl">Rows Submitted</div></div>
+    <div class="stat"><div class="stat-num">$117.29</div><div class="stat-lbl">Normalized Total</div></div>
+    <div class="stat"><div class="stat-num">0</div><div class="stat-lbl">Field Mismatches</div></div>
+  </div>
+  <table>
+    <thead><tr><th>Date</th><th>Vendor (Normalized)</th><th>Category</th><th>Amount</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>2026-12-01</td><td>Apex Cloud Hosting</td><td>Infrastructure</td><td>$42.50</td><td><span class="pill">Matched</span></td></tr>
+      <tr><td>2026-12-03</td><td>Coffee &amp; Bagels Co.</td><td>Meals</td><td>$14.80</td><td><span class="pill">Matched</span></td></tr>
+      <tr><td>2026-12-05</td><td>Office Depot</td><td>Supplies</td><td>$29.99</td><td><span class="pill">Matched</span></td></tr>
+      <tr><td>2026-12-08</td><td>Metro Transit</td><td>Travel</td><td>$18.00</td><td><span class="pill">Matched</span></td></tr>
+      <tr><td>2026-12-11</td><td>Domain Registrar</td><td>Infrastructure</td><td>$12.00</td><td><span class="pill">Matched</span></td></tr>
+    </tbody>
+  </table>
+</div>
+</body>
+</html>
+

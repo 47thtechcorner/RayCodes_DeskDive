@@ -1,0 +1,5 @@
+DeskDive Task 1 — Notepad & Calculator OS Focus Check
+Target 1: notepad.exe -> Focus window -> Type: DeskDive OS Check
+Target 2: calc.exe -> Switch focus -> Enter: 9*9= -> Expected display: 81
+Verification: Use OS-layer window-title & focus check instead of repeated full-screen captures.
+

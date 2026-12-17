@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Local Expense Entry Form</title>
+<style>
+  body { font-family: "Segoe UI", sans-serif; background: #0B101B; color: #F8FAFC; padding: 40px; }
+  .box { max-width: 520px; margin: 0 auto; background: #131B2E; padding: 28px; border-radius: 16px; border: 1px solid #26324D; }
+  h1 { font-size: 22px; margin-bottom: 18px; }
+  label { display: block; font-size: 13px; color: #94A3B8; margin: 12px 0 4px; }
+  input, select { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #334155; background: #090D16; color: #FFF; font-size: 14px; }
+  button { margin-top: 18px; width: 100%; padding: 12px; border: none; border-radius: 8px; background: #F97316; color: #FFF; font-weight: 700; font-size: 15px; cursor: pointer; }
+  #log { margin-top: 18px; font-size: 13px; color: #6EE7B7; }
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>Team Expense Tracker</h1>
+  <form id="expForm">
+    <label for="date">Date</label><input id="date" name="date" type="text" placeholder="YYYY-MM-DD">
+    <label for="vendor">Vendor</label><input id="vendor" name="vendor" type="text" placeholder="Vendor name">
+    <label for="cat">Category</label>
+    <select id="cat" name="cat">
+      <option>Infrastructure</option><option>Meals</option><option>Supplies</option><option>Travel</option>
+    </select>
+    <label for="amount">Amount (USD)</label><input id="amount" name="amount" type="text" placeholder="0.00">
+    <label for="notes">Notes</label><input id="notes" name="notes" type="text" placeholder="Short note">
+    <button type="submit">Submit Expense Row</button>
+  </form>
+  <div id="log"></div>
+</div>
+<script>
+  const rows = [];
+  document.getElementById('expForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(e.target).entries());
+    rows.push(d);
+    document.getElementById('log').innerText = `Logged ${rows.length} row(s): ${d.vendor} ($${d.amount})`;
+    e.target.reset();
+  });
+</script>
+</body>
+</html>
+
